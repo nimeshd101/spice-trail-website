@@ -1956,16 +1956,86 @@ textarea::placeholder {
 .home-review-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  align-items: start;
+}
+.review-form-panel {
+  position: sticky;
+  top: 98px;
+  background: #faf7f4;
+  border: 1px solid #e1d5cc;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 14px 34px #49352a12;
+}
+.review-form-panel h2 {
+  font-family: "Playfair Display";
+  margin: 7px 0;
+}
+.review-form {
+  max-width: none;
+  margin-top: 18px;
+}
+.star-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.star-field legend {
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  width: max-content;
+}
+.star-rating input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+}
+.star-rating label {
+  color: #d6c9c0;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+  color: #c7212b;
+}
+#review-status {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--green);
+}
 @media (max-width: 900px) {
   .reviews-grid,
   .home-review-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .review-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
   }
 }
 @media (max-width: 720px) {
   .reviews-grid,
   .home-review-grid {
     grid-template-columns: 1fr;
+  }
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+  .review-form-panel {
+    position: static;
   }
   .review-card {
     padding: 17px;

@@ -16,7 +16,7 @@ const nav = navItems
 document.querySelector("#header").innerHTML =
   `<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo/spice-trail-logo.png" alt=""><span class="brand-name"><strong>Spice Trail</strong><small>Restaurant</small></span></a><button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button><nav class="nav-links" aria-label="Main navigation">${nav}<a class="btn small" href="contact.html">Order Now <span aria-hidden="true">↗</span></a></nav></div></header>`;
 document.querySelector("#footer").innerHTML =
-  `<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo footer-logo" src="assets/logo/spice-trail-logo.png" alt="Spice Trail Restaurant"></a><p>A place to gather over good food. Visit us in Dalugama or Wattala, or choose a delivery partner.</p></div><div><h3>Explore</h3><p><a href="menu.html">Full Menu</a><br><a href="offers.html">Special Offers</a><br><a href="about.html">Our Story</a><br><a href="reviews.html">Reviews</a></p></div><div><h3>Find us</h3><p><a href="branches.html">Dalugama</a><br><a href="branches.html">Wattala</a><br><a href="contact.html">Contact</a></p></div></div><div class="footer-bottom"><span>© <span data-year></span> Spice Trail</span><span>Menu, offers and branch details should be confirmed by the restaurant before launch.</span></div></div></footer>`;
+  `<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo footer-logo" src="assets/logo/spice-trail-logo.png" alt="Spice Trail Restaurant"></a><p>A place to gather over good food. Visit us in Dalugama or Wattala, or choose a delivery partner.</p></div><div><h3>Explore</h3><p><a href="menu.html">Full Menu</a><br><a href="offers.html">Special Offers</a><br><a href="about.html">Our Story</a><br><a href="reviews.html">Reviews</a></p></div><div><h3>Find us</h3><p><a href="branches.html">Dalugama</a><br><a href="branches.html">Wattala</a><br><a href="contact.html">Contact</a></p></div></div><div class="footer-bottom"><span>© <span data-year></span> Spice Trail</span><span>Developed by Nimesh Dilshan</span></div></div></footer>`;
 // BACK TO TOP: Show after scrolling; activate by keyboard or click to return to page start.
 const backToTop = document.createElement("button");
 backToTop.className = "back-to-top";
@@ -75,8 +75,8 @@ const offers = `<section class="page-hero"><div class="wrap"><span class="eyebro
 // BRANCHES PAGE: Each branch has its own direct map view, phone contact, and delivery options.
 const branches = `<section class="page-hero"><div class="wrap"><span class="eyebrow">Come say hello</span><h1>Find your branch</h1><p>See both Spice Trail locations on the map, call ahead, or choose an online ordering option.</p></div></section><section class="section"><div class="wrap branch-grid"><article class="branch-card branch-detail"><span class="eyebrow">Branch 01</span><h3>Dalugama</h3><p class="branch-address">No. 32/B, Kandy Road, Dalugama, Kelaniya 11600</p><p>Call us: <a href="tel:+94773000313"><strong>077 300 0313</strong></a></p><div class="branch-map"><iframe src="https://www.google.com/maps?q=Spice+Trail+Restaurant,+No.+32%2FB,+Kandy+Road,+Dalugama,+Sri+Lanka&output=embed" title="Map showing Spice Trail Dalugama" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><div class="actions"><a class="btn small" href="tel:+94773000313">Call Dalugama</a><a class="btn small light" href="https://maps.app.goo.gl/sx6GCqC14pnMj5Z8" target="_blank" rel="noopener">Open in Maps ↗</a></div><div class="actions order-links"><a class="btn small" href="https://www.ubereats.com/lk/store/spice-trail-dalugama/KOw2p6E7SkONm3kDUZ1wHQ" target="_blank" rel="noopener">Order on Uber Eats ↗</a><a class="btn small light" href="https://pickme.lk/services/food/" target="_blank" rel="noopener">PickMe Food ↗</a></div></article><article class="branch-card branch-detail"><span class="eyebrow">Branch 02</span><h3>Wattala</h3><p class="branch-address">527A Negombo Road, Wattala 11300</p><p>Call us: <a href="tel:+94777392392"><strong>0777 392 392</strong></a></p><div class="branch-map"><iframe src="https://www.google.com/maps?q=Spice+Trail+Restaurant,+527A+Negombo+Road,+Wattala,+Sri+Lanka&output=embed" title="Map showing Spice Trail Wattala" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><div class="actions"><a class="btn small" href="tel:+94777392392">Call Wattala</a><a class="btn small light" href="https://maps.app.goo.gl/FYXxNjF9h2FERA8k9" target="_blank" rel="noopener">Open in Maps ↗</a></div><div class="actions order-links"><a class="btn small" href="https://www.ubereats.com/lk/store/spice-trail-wattala/VGb4nhQOUui0y_QGRahNpw" target="_blank" rel="noopener">Order on Uber Eats ↗</a><a class="btn small light" href="https://pickme.lk/services/food/" target="_blank" rel="noopener">PickMe Food ↗</a></div></article></div><div class="wrap" style="margin-top:20px"><p class="notice">PickMe Food opens the service page; search for Spice Trail in the PickMe app to check branch availability.</p></div></section>`;
 // REVIEWS PAGE SECTION: Add only verified customer reviews and authorized source links.
-// REVIEWS PAGE: Displays the Google review text and reviewer profile photos supplied by the restaurant.
-const reviews = `<section class="page-hero"><div class="wrap"><span class="eyebrow">Google Maps guest reviews</span><h1>Words from our guests.</h1><p>Reviews shared from guests’ Google Maps profiles. Review text and reviewer names are shown as provided.</p></div></section><section class="section reviews-page"><div class="wrap"><div class="reviews-intro"><span class="google-g">G</span><p>Guest experiences, in their own words.</p></div><div class="reviews-grid" id="reviews-grid"></div></div></section>`;
+// REVIEWS PAGE: Displays approved Google reviews and lets visitors submit a site review.
+const reviews = `<section class="page-hero"><div class="wrap"><span class="eyebrow">Guest reviews</span><h1>Words from our guests.</h1><p>Read experiences from our guests or share feedback about your own visit.</p></div></section><section class="section reviews-page"><div class="wrap"><div class="review-layout"><div class="review-list-panel"><div class="reviews-intro"><span class="google-g">G</span><p>Guest experiences, in their own words.</p></div><div class="reviews-grid" id="reviews-grid"></div></div><aside class="review-form-panel"><span class="eyebrow">Share your experience</span><h2>Leave a review</h2><p class="sub">Tell us about your visit to Spice Trail.</p><form class="form review-form" id="review-form"><label>Your name<input name="name" required maxlength="60" autocomplete="name" placeholder="Your name"></label><label>Branch<select name="branch" required><option value="">Choose a branch</option><option>Dalugama</option><option>Wattala</option></select></label><fieldset class="star-field"><legend>Overall rating</legend><div class="star-rating"><input type="radio" id="star-5" name="rating" value="5" required><label for="star-5" title="5 stars">★</label><input type="radio" id="star-4" name="rating" value="4"><label for="star-4" title="4 stars">★</label><input type="radio" id="star-3" name="rating" value="3"><label for="star-3" title="3 stars">★</label><input type="radio" id="star-2" name="rating" value="2"><label for="star-2" title="2 stars">★</label><input type="radio" id="star-1" name="rating" value="1"><label for="star-1" title="1 star">★</label></div></fieldset><label>Your review<textarea name="review" required maxlength="800" placeholder="Tell us what you enjoyed or how we can improve"></textarea></label><button class="btn" type="submit">Submit review</button><p class="notice" id="review-status" aria-live="polite"></p></form></aside></div></div></section>`;
 // ABOUT PAGE SECTIONS: Intro, approved story copy, and restaurant image.
 const about = `<section class="page-hero"><div class="wrap"><span class="eyebrow">About Spice Trail</span><h1>Good meals bring people together.</h1><p>Spice Trail welcomes guests at its Dalugama and Wattala locations, with dine-in, takeaway and delivery options to check with each branch.</p></div></section><section class="section"><div class="wrap grid-2"><div>${img(pics.meal, "A freshly served meal at a restaurant")} </div><div><span class="eyebrow">Our story</span><h2>Made for your everyday moments</h2><p class="sub">We are preparing the restaurant's story, history and team details for this section. Share the approved copy and photos to make it personal to Spice Trail.</p><div class="muted-box">Business history, signature dishes, sourcing claims and awards will only be added when confirmed by the restaurant.</div></div></div></section>`;
 // CONTACT PAGE SECTIONS: Inquiry form and branch/order contact details.
@@ -189,6 +189,13 @@ if (menuRoot && window.SPICE_TRAIL_MENU) {
 
 // REVIEW CARDS: Shared renderer keeps the Home preview and full Reviews page in the same style.
 function buildReviewCard(r) {
+  const escapeHtml = (value) =>
+    String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  r = { ...r, name: escapeHtml(r.name), text: escapeHtml(r.text), profile: escapeHtml(r.profile || "") };
   const scoreTags = Object.entries(r.ratings || {})
     .map(
       ([label, score]) =>
@@ -217,7 +224,8 @@ function buildReviewCard(r) {
     .slice(0, 2)
     .join("");
   const long = r.text.length > 230;
-  return `<article class="review-card"><header class="review-head"><div class="review-avatar"><img src="${r.avatar}" alt="${r.name} profile photo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"><span>${initials}</span></div><div class="review-person"><h3>${r.name}</h3><p>${r.profile || "Google Maps reviewer"}</p></div><span class="google-g" aria-label="Google">G</span></header><div class="review-source">Google review <span>·</span> ${r.age}</div><blockquote class="review-quote ${long ? "is-truncated" : ""}">“${r.text}”</blockquote>${long ? `<button class="review-more" type="button" aria-expanded="false">Read full review <span>＋</span></button>` : ""}${scoreTags ? `<div class="review-ratings">${scoreTags}</div>` : ""}${details ? `<div class="review-details">${details}</div>` : ""}</article>`;
+  const source = r.profile.startsWith("Guest") ? "Site review" : "Google review";
+  return `<article class="review-card"><header class="review-head"><div class="review-avatar">${r.avatar ? `<img src="${r.avatar}" alt="${r.name} profile photo" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : ""}<span>${initials}</span></div><div class="review-person"><h3>${r.name}</h3><p>${r.profile || "Google Maps reviewer"}</p></div>${r.profile.startsWith("Guest") ? '<span aria-label="Verified guest">★</span>' : '<span class="google-g" aria-label="Google">G</span>'}</header><div class="review-source">${source} <span>·</span> ${r.age}</div><blockquote class="review-quote ${long ? "is-truncated" : ""}">“${r.text}”</blockquote>${long ? `<button class="review-more" type="button" aria-expanded="false">Read full review <span>＋</span></button>` : ""}${scoreTags ? `<div class="review-ratings">${scoreTags}</div>` : ""}${details ? `<div class="review-details">${details}</div>` : ""}</article>`;
 }
 function renderReviewCards(root, list) {
   if (!root || !window.SPICE_TRAIL_REVIEWS) return;
@@ -238,6 +246,45 @@ renderReviewCards(
   document.querySelector("#reviews-grid"),
   window.SPICE_TRAIL_REVIEWS || [],
 );
+const reviewForm = document.querySelector("#review-form");
+if (reviewForm) {
+  const status = document.querySelector("#review-status");
+  reviewForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(reviewForm);
+    const name = String(formData.get("name") || "").trim();
+    const branch = String(formData.get("branch") || "");
+    const rating = Number(formData.get("rating"));
+    const text = String(formData.get("review") || "").trim();
+    if (!name || !branch || !rating || !text) return;
+    const stored = JSON.parse(localStorage.getItem("spiceTrailSiteReviews") || "[]");
+    stored.unshift({
+      name,
+      profile: `Guest · ${branch} branch`,
+      age: "Just now",
+      avatar: "",
+      text,
+      ratings: { Overall: rating },
+    });
+    localStorage.setItem("spiceTrailSiteReviews", JSON.stringify(stored));
+    reviewForm.reset();
+    status.textContent = "Thank you! Your review has been added.";
+    renderReviewCards(
+      document.querySelector("#reviews-grid"),
+      [
+        ...stored,
+        ...(window.SPICE_TRAIL_REVIEWS || []),
+      ],
+    );
+  });
+  const storedReviews = JSON.parse(localStorage.getItem("spiceTrailSiteReviews") || "[]");
+  if (storedReviews.length) {
+    renderReviewCards(
+      document.querySelector("#reviews-grid"),
+      [...storedReviews, ...(window.SPICE_TRAIL_REVIEWS || [])],
+    );
+  }
+}
 const homeReviewRoot = document.querySelector("#home-review-grid");
 if (homeReviewRoot && window.SPICE_TRAIL_REVIEWS) {
   const highlights = [
