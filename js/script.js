@@ -14,9 +14,9 @@ const nav = navItems
   )
   .join("");
 document.querySelector("#header").innerHTML =
-  `<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo/spice-trail-logo.png" alt=""><span class="brand-name"><strong>Spice Trail</strong><small>Restaurant</small></span></a><button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button><nav class="nav-links" aria-label="Main navigation">${nav}<a class="btn small" href="contact.html">Order Now <span aria-hidden="true">↗</span></a></nav></div></header>`;
+  `<header class="site-header"><div class="wrap nav"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo/spice-trail-logo.png" alt=""><span class="brand-name"><strong>Spice Trail</strong><small>Restaurant</small></span></a><button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button><nav class="nav-links" aria-label="Main navigation">${nav}<a class="btn small order-button" href="contact.html">Order Now <span aria-hidden="true">↗</span><span class="santa-hat" aria-hidden="true"></span></a></nav></div></header>`;
 document.querySelector("#footer").innerHTML =
-  `<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-logo footer-logo" src="assets/logo/spice-trail-logo.png" alt="Spice Trail Restaurant"></a><p>A place to gather over good food. Visit us in Dalugama or Wattala, or choose a delivery partner.</p></div><div><h3>Explore</h3><p><a href="menu.html">Full Menu</a><br><a href="offers.html">Special Offers</a><br><a href="about.html">Our Story</a><br><a href="reviews.html">Reviews</a></p></div><div><h3>Find us</h3><p><a href="branches.html">Dalugama</a><br><a href="branches.html">Wattala</a><br><a href="contact.html">Contact</a></p></div></div><div class="footer-bottom"><span>© <span data-year></span> Spice Trail</span><span>Developed by Nimesh Dilshan</span></div></div></footer>`;
+  `<footer class="site-footer"><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html"><img class="brand-logo footer-logo" src="assets/logo/spice-trail-logo.png" alt=""><span class="brand-name"><strong>Spice Trail</strong><small>Restaurant</small></span></a><a class="footer-contact-link" href="contact.html">Contact us</a><nav class="footer-socials" aria-label="Contact options"><a href="https://m.me/Spicetrailrestaurant" target="_blank" rel="noopener" aria-label="Message Spice Trail on Messenger" title="Messenger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.14 2 11.25c0 2.91 1.45 5.5 3.72 7.19V22l3.4-1.87c.91.25 1.88.38 2.88.38 5.52 0 10-4.14 10-9.25S17.52 2 12 2Zm1 12.45-2.55-2.72-4.97 2.72 5.47-5.8 2.61 2.72 4.91-2.72-5.47 5.8Z"/></svg></a></nav></div><div><h3>Explore</h3><p><a href="menu.html">Full Menu</a><br><a href="offers.html">Special Offers</a><br><a href="about.html">Our Story</a><br><a href="reviews.html">Reviews</a></p></div><div><h3>Find us</h3><p><a href="branches.html">Dalugama</a><br><a href="branches.html">Wattala</a></p></div></div><div class="footer-bottom"><span>© <span data-year></span> Spice Trail. All Rights Reserved.</span><span>Developed by <strong>Nimesh Dilshan</strong></span></div></div></footer>`;
 // BACK TO TOP: Show after scrolling; activate by keyboard or click to return to page start.
 const backToTop = document.createElement("button");
 backToTop.className = "back-to-top";
@@ -37,6 +37,34 @@ backToTop.addEventListener("click", () =>
       : "smooth",
   }),
 );
+const snowToggle = document.createElement("button");
+snowToggle.className = "snow-toggle";
+snowToggle.type = "button";
+snowToggle.setAttribute("aria-label", "Turn snowfall on");
+snowToggle.setAttribute("aria-pressed", "false");
+snowToggle.textContent = "❄ Snowfall";
+document.body.append(snowToggle);
+const snowLayer = document.createElement("div");
+snowLayer.className = "snow-layer";
+snowLayer.setAttribute("aria-hidden", "true");
+for (let i = 0; i < 36; i += 1) {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+  flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
+  flake.style.setProperty("--snow-size", `${4 + Math.random() * 6}px`);
+  flake.style.setProperty("--snow-duration", `${8 + Math.random() * 10}s`);
+  flake.style.setProperty("--snow-delay", `${-Math.random() * 18}s`);
+  snowLayer.append(flake);
+}
+document.body.append(snowLayer);
+snowToggle.addEventListener("click", () => {
+  const enabled = document.body.classList.toggle("snowing");
+  snowToggle.setAttribute("aria-pressed", String(enabled));
+  snowToggle.setAttribute(
+    "aria-label",
+    enabled ? "Turn snowfall off" : "Turn snowfall on",
+  );
+});
 // LOCAL BRAND PHOTOS: Replace these paths when restaurant photos are updated.
 const pics = {
   friedRice: "assets/images/menu/friedRice.png",
