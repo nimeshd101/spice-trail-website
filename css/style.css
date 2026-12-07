@@ -5,10 +5,29 @@
   --cream: #faf6ed;
   --paper: #fffdf8;
   --green: #254f3b;
+  --green-hover: #193b2a;
   --lime: #c9d49a;
   --orange: #d9793d;
   --line: #e8e1d4;
   --shadow: 0 16px 45px #34281714;
+  --header-background: #faf6edee;
+  --header-line: #e8e1d488;
+  --hero-start: #8f9c63;
+}
+:root[data-theme="dark"] {
+  --ink: #f7f4f1;
+  --muted: #b8b1ad;
+  --cream: #11100f;
+  --paper: #1b1918;
+  --green: #d91f2a;
+  --green-hover: #b91822;
+  --lime: #ef343c;
+  --orange: #ff6268;
+  --line: #373130;
+  --shadow: 0 18px 50px #0008;
+  --header-background: #100f0fee;
+  --header-line: #ffffff18;
+  --hero-start: #4a2926;
 }
 * {
   box-sizing: border-box;
@@ -42,12 +61,12 @@ select {
   margin: auto;
 }
 .site-header {
-  background: #faf6edee;
+  background: var(--header-background);
   backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid #e8e1d488;
+  border-bottom: 1px solid var(--header-line);
 }
 .nav {
   min-height: 78px;
@@ -171,7 +190,7 @@ select {
   min-height: 440px;
   border-radius: 48% 48% 12px 12px;
   overflow: hidden;
-  background: linear-gradient(155deg, #8f9c63, #254f3b);
+  background: linear-gradient(155deg, var(--hero-start), var(--green));
   box-shadow: var(--shadow);
 }
 .hero-art img {
@@ -1231,6 +1250,171 @@ textarea::placeholder {
       url("../assets/images/menu/front.jpg");
   }
 }
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .section,
+:root[data-theme="dark"] .featured-section,
+:root[data-theme="dark"] .home-branches,
+:root[data-theme="dark"] .reviews-page {
+  background: #11100f;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .site-header {
+  background: var(--header-background);
+  border-color: var(--header-line);
+}
+:root[data-theme="dark"] .nav-links {
+  color: #eee;
+}
+:root[data-theme="dark"] .nav-links a:hover,
+:root[data-theme="dark"] .nav-links a[aria-current="page"] {
+  color: var(--orange);
+}
+:root[data-theme="dark"] .section.white,
+:root[data-theme="dark"] .home-options,
+:root[data-theme="dark"] .home-offers,
+:root[data-theme="dark"] .home-reviews {
+  background: #181615;
+}
+:root[data-theme="dark"] .page-hero,
+:root[data-theme="dark"] .feature,
+:root[data-theme="dark"] .muted-box {
+  background: #211e1d;
+  color: var(--ink);
+  border-color: #373130;
+}
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .branch-card,
+:root[data-theme="dark"] .option,
+:root[data-theme="dark"] .review-placeholder,
+:root[data-theme="dark"] .dish-card {
+  background: #1b1918;
+  border-color: #373130;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .page-hero p,
+:root[data-theme="dark"] .sub,
+:root[data-theme="dark"] .card p,
+:root[data-theme="dark"] .branch-card p,
+:root[data-theme="dark"] .option p,
+:root[data-theme="dark"] .meta,
+:root[data-theme="dark"] .notice {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .btn {
+  background: #d91f2a;
+  border-color: #d91f2a;
+  color: #fff;
+}
+:root[data-theme="dark"] .btn:hover {
+  background: #b91822;
+  border-color: #b91822;
+}
+:root[data-theme="dark"] .btn.light,
+:root[data-theme="dark"] .btn.outline {
+  background: #211e1d;
+  color: var(--ink);
+  border-color: #544644;
+}
+:root[data-theme="dark"] .btn.outline:hover,
+:root[data-theme="dark"] .btn.light:hover {
+  background: #302725;
+}
+:root[data-theme="dark"] .site-footer {
+  background: #080808;
+}
+:root[data-theme="dark"] .site-footer p,
+:root[data-theme="dark"] .site-footer a {
+  color: #d8d1cc;
+}
+:root[data-theme="dark"] .filter {
+  color: #ddd;
+  background: #1b1918;
+  border-color: #493f3e;
+}
+:root[data-theme="dark"] .filter.active,
+:root[data-theme="dark"] .filter:hover,
+:root[data-theme="dark"] .filter[aria-selected="true"] {
+  background: #d91f2a;
+  color: #fff;
+  border-color: #d91f2a;
+}
+:root[data-theme="dark"] .search,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background: #201d1c;
+  border-color: #49403e;
+  color: #fff;
+}
+:root[data-theme="dark"] .search::placeholder,
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder {
+  color: #b8b1ad;
+}
+:root[data-theme="dark"] .category-feature,
+:root[data-theme="dark"] .offer-strip,
+:root[data-theme="dark"] .home-branches .branch-card {
+  background: linear-gradient(140deg, #292321, #1b1918);
+  border-color: #373130;
+}
+:root[data-theme="dark"] .category-visual {
+  background: #211e1d;
+}
+:root[data-theme="dark"] .category-heading h2 {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .category-heading p,
+:root[data-theme="dark"] .menu-photo-placeholder small {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .menu-photo-placeholder {
+  background: radial-gradient(ellipse at 30% 20%, #51302a, #322421 45%, #1e1a19 90%);
+  color: #f5e8df;
+}
+:root[data-theme="dark"] .text-link,
+:root[data-theme="dark"] .offer-strip a,
+:root[data-theme="dark"] .review-more {
+  color: #ff6268;
+}
+:root[data-theme="dark"] .reviews-intro,
+:root[data-theme="dark"] .review-person p,
+:root[data-theme="dark"] .review-source {
+  color: var(--muted);
+}
+:root[data-theme="dark"] .review-card,
+:root[data-theme="dark"] .review-form-panel {
+  background: #1b1918;
+  border-color: #373130;
+}
+:root[data-theme="dark"] .review-person h3,
+:root[data-theme="dark"] .review-quote {
+  color: var(--ink);
+}
+:root[data-theme="dark"] .review-avatar {
+  background: #342522;
+  color: #ffaaa7;
+}
+:root[data-theme="dark"] .rating-chip {
+  background: #342522;
+  border-color: #51403b;
+  color: #f1d8cf;
+}
+:root[data-theme="dark"] .rating-chip b,
+:root[data-theme="dark"] .star-rating label:hover,
+:root[data-theme="dark"] .star-rating label:hover ~ label,
+:root[data-theme="dark"] .star-rating input:checked ~ label {
+  color: #ff6268;
+}
+:root[data-theme="dark"] .review-details {
+  border-color: #373130;
+}
+:root[data-theme="dark"] .review-details span {
+  background: #292624;
+  color: #d2c9c4;
+}
+:root[data-theme="dark"] .star-rating label {
+  color: #756864;
+}
 /* WORDMARK AND MENU ORDER ACTIONS. */
 .brand-name {
   display: grid;
@@ -2259,12 +2443,47 @@ body,
   font-weight: 700;
   cursor: pointer;
 }
-.snow-toggle:hover {
-  background: #193b2a;
+.snow-toggle:hover,
+.theme-toggle:hover {
+  background: var(--green-hover);
 }
-.snow-toggle:focus-visible {
+.snow-toggle:focus-visible,
+.theme-toggle:focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 3px;
+}
+.theme-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 80px;
+  z-index: 40;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 8px 24px #3428172e;
+  cursor: pointer;
+}
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+@media (max-width: 720px) {
+  .theme-toggle {
+    right: 16px;
+    bottom: 74px;
+  }
 }
 .snow-layer {
   position: fixed;

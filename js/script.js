@@ -40,8 +40,6 @@ backToTop.addEventListener("click", () =>
 const snowToggle = document.createElement("button");
 snowToggle.className = "snow-toggle";
 snowToggle.type = "button";
-snowToggle.setAttribute("aria-label", "Turn snowfall on");
-snowToggle.setAttribute("aria-pressed", "false");
 snowToggle.textContent = "❄ Snowfall";
 document.body.append(snowToggle);
 const snowLayer = document.createElement("div");
@@ -57,13 +55,50 @@ for (let i = 0; i < 36; i += 1) {
   snowLayer.append(flake);
 }
 document.body.append(snowLayer);
+const snowfallStorageKey = "spice-trail-snowfall";
+const snowfallEnabled = localStorage.getItem(snowfallStorageKey) === "true";
+document.body.classList.toggle("snowing", snowfallEnabled);
+snowToggle.setAttribute("aria-pressed", String(snowfallEnabled));
+snowToggle.setAttribute(
+  "aria-label",
+  snowfallEnabled ? "Turn snowfall off" : "Turn snowfall on",
+);
 snowToggle.addEventListener("click", () => {
   const enabled = document.body.classList.toggle("snowing");
+  localStorage.setItem(snowfallStorageKey, String(enabled));
   snowToggle.setAttribute("aria-pressed", String(enabled));
   snowToggle.setAttribute(
     "aria-label",
     enabled ? "Turn snowfall off" : "Turn snowfall on",
   );
+});
+const themeStorageKey = "spice-trail-theme";
+const savedTheme = localStorage.getItem(themeStorageKey);
+let activeTheme = savedTheme === "dark" ? "dark" : "light";
+const themeToggle = document.createElement("button");
+themeToggle.className = "theme-toggle";
+themeToggle.type = "button";
+document.body.append(themeToggle);
+const applyTheme = () => {
+  document.documentElement.dataset.theme = activeTheme;
+  const nextTheme = activeTheme === "dark" ? "light" : "dark";
+  const nextThemeName = nextTheme === "dark" ? "Dark" : "Light";
+  themeToggle.innerHTML =
+    nextTheme === "dark"
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+  themeToggle.setAttribute(
+    "aria-label",
+    `Switch to ${nextThemeName.toLowerCase()} theme`,
+  );
+  themeToggle.setAttribute("aria-pressed", String(activeTheme === "dark"));
+  themeToggle.title = `Switch to ${nextThemeName.toLowerCase()} theme`;
+};
+applyTheme();
+themeToggle.addEventListener("click", () => {
+  activeTheme = activeTheme === "dark" ? "light" : "dark";
+  localStorage.setItem(themeStorageKey, activeTheme);
+  applyTheme();
 });
 // LOCAL BRAND PHOTOS: Replace these paths when restaurant photos are updated.
 const pics = {
